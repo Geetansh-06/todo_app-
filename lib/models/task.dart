@@ -1,5 +1,5 @@
-import 'package:floor/floor.dart';
 
+import 'package:floor/floor.dart';
 
 @entity
 class Task {
@@ -15,21 +15,26 @@ class Task {
   Task({
     this.id,
     required this.title,
-    required this.mobile,
     required this.category,
+    required this.mobile,
     required this.colorValue,
     this.isDone = false,
   });
 
-  Task copyWith({bool? isDone}) {
+  Task copyWith({
+    bool? isDone,
+    String? title,
+    String? category,
+    String? mobile,
+    int? colorValue,
+  }) {
     return Task(
       id: id,
-      title: title,
-
-      mobile: mobile,
-      category: category,
-      colorValue: colorValue,
-      isDone: isDone ?? this.isDone,    //null aware operator
+      title: title ?? this.title,
+      category: category ?? this.category,
+      mobile: mobile ?? this.mobile,
+      colorValue: colorValue ?? this.colorValue,
+      isDone: isDone ?? this.isDone,
     );
   }
 }

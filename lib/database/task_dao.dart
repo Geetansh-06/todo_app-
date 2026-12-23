@@ -1,3 +1,4 @@
+
 import 'package:floor/floor.dart';
 import 'package:todo/models/task.dart';
 
@@ -18,4 +19,3 @@ abstract class TaskDao {
   @delete
   Future<void> deleteTask(Task task);
 }
-

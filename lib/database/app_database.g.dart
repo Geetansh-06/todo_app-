@@ -80,7 +80,7 @@ class _$AppDatabase extends AppDatabase {
     Callback? callback,
   ]) async {
     final databaseOptions = sqflite.OpenDatabaseOptions(
-      version: 1,
+      version: 4,
       onConfigure: (database) async {
         await database.execute('PRAGMA foreign_keys = ON');
         await callback?.onConfigure?.call(database);
@@ -96,7 +96,7 @@ class _$AppDatabase extends AppDatabase {
       },
       onCreate: (database, version) async {
         await database.execute(
-            'CREATE TABLE IF NOT EXISTS `Task` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `category` TEXT NOT NULL, `colorValue` INTEGER NOT NULL, `isDone` INTEGER NOT NULL)');
+            'CREATE TABLE IF NOT EXISTS `Task` (`id` INTEGER PRIMARY KEY AUTOINCREMENT, `title` TEXT NOT NULL, `category` TEXT NOT NULL, `mobile` TEXT NOT NULL, `colorValue` INTEGER NOT NULL, `isDone` INTEGER NOT NULL)');
 
         await callback?.onCreate?.call(database, version);
       },
@@ -121,8 +121,8 @@ class _$TaskDao extends TaskDao {
             (Task item) => <String, Object?>{
                   'id': item.id,
                   'title': item.title,
-                  'mobile': item.mobile,
                   'category': item.category,
+                  'mobile': item.mobile,
                   'colorValue': item.colorValue,
                   'isDone': item.isDone ? 1 : 0
                 }),
@@ -133,8 +133,8 @@ class _$TaskDao extends TaskDao {
             (Task item) => <String, Object?>{
                   'id': item.id,
                   'title': item.title,
-                  'mobile': item.mobile,
                   'category': item.category,
+                  'mobile': item.mobile,
                   'colorValue': item.colorValue,
                   'isDone': item.isDone ? 1 : 0
                 }),
@@ -145,9 +145,8 @@ class _$TaskDao extends TaskDao {
             (Task item) => <String, Object?>{
                   'id': item.id,
                   'title': item.title,
-                  'mobile': item.mobile,
-
                   'category': item.category,
+                  'mobile': item.mobile,
                   'colorValue': item.colorValue,
                   'isDone': item.isDone ? 1 : 0
                 });
@@ -170,8 +169,8 @@ class _$TaskDao extends TaskDao {
         mapper: (Map<String, Object?> row) => Task(
             id: row['id'] as int?,
             title: row['title'] as String,
-            mobile: row['mobile'] as String,
             category: row['category'] as String,
+            mobile: row['mobile'] as String,
             colorValue: row['colorValue'] as int,
             isDone: (row['isDone'] as int) != 0));
   }
@@ -182,8 +181,8 @@ class _$TaskDao extends TaskDao {
         mapper: (Map<String, Object?> row) => Task(
             id: row['id'] as int?,
             title: row['title'] as String,
-            mobile: row['mobile'] as String,
             category: row['category'] as String,
+            mobile: row['mobile'] as String,
             colorValue: row['colorValue'] as int,
             isDone: (row['isDone'] as int) != 0));
   }
